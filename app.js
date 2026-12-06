@@ -751,6 +751,18 @@ class UltimateADHDBrainArcade {
         emptyCategories.forEach(cat => {
             document.querySelectorAll(`.game-machine[data-category="${cat}"]`).forEach(el => el.classList.add('hidden'));
         });
+        // Lobby settings follow the player in: sound off for this visit, calm motion = no particle bursts.
+        const prefs = window.ArcadeMode.arcadePrefs(window);
+        if (prefs.soundOff) {
+            this.playerState.settings.soundEnabled = false;
+            if (this.playerState.preferences) this.playerState.preferences.soundEnabled = false;
+        }
+        if (prefs.calm) {
+            document.documentElement.classList.add('hfz-calm');
+            this.playerState.settings.particlesEnabled = false; // existing switch: no coin/confetti bursts
+        }
+        // Room for the arcade's top-right 🕹️ button so it never sits on the title or a control.
+        document.body.style.paddingTop = '72px';
     }
 
     reportToArcade() {

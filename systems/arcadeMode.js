@@ -13,7 +13,15 @@
     });
     return { emptyCategories: emptyCategories };
   }
-  var api = { ARCADE_HIDDEN_GAMES: ARCADE_HIDDEN_GAMES, filterForArcade: filterForArcade };
+  /** Lobby settings that the game should follow. Never throws. */
+  function arcadePrefs(win) {
+    try {
+      var b = win && win.HFZArcade;
+      if (!b) return { soundOff: false, calm: false };
+      return { soundOff: b.getSettings().sound === false, calm: !!b.prefersReducedMotion() };
+    } catch (e) { return { soundOff: false, calm: false }; }
+  }
+  var api = { ARCADE_HIDDEN_GAMES: ARCADE_HIDDEN_GAMES, filterForArcade: filterForArcade, arcadePrefs: arcadePrefs };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (root) root.ArcadeMode = api;
 })(typeof window !== 'undefined' ? window : null);

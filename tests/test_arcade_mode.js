@@ -15,4 +15,10 @@ for (const real of ['Pattern Blitz', 'Color Cascade', 'Number Rush', 'Category J
   assert.ok(!ARCADE_HIDDEN_GAMES.includes(real), `${real} stays playable`);
 }
 assert.strictEqual(ARCADE_HIDDEN_GAMES.length, 11, '10 one-line stubs + Shape Shifter');
+// Lobby settings reach the game: sound off and calm motion.
+const { arcadePrefs } = require('../systems/arcadeMode.js');
+assert.deepStrictEqual(arcadePrefs({ HFZArcade: { getSettings: () => ({ sound: false }), prefersReducedMotion: () => true } }), { soundOff: true, calm: true });
+assert.deepStrictEqual(arcadePrefs({ HFZArcade: { getSettings: () => ({ sound: true }), prefersReducedMotion: () => false } }), { soundOff: false, calm: false });
+assert.deepStrictEqual(arcadePrefs({}), { soundOff: false, calm: false }, 'no bridge: nothing changes');
+assert.deepStrictEqual(arcadePrefs({ HFZArcade: { getSettings() { throw new Error('x'); } } }), { soundOff: false, calm: false }, 'a broken bridge never breaks the game');
 console.log('✅ arcade mode: all tests passed');
