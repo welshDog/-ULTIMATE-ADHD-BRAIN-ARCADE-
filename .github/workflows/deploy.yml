@@ -43,6 +43,8 @@ jobs:
         run: |
           node tests/test_difficulty_dial.js
           node tests/test_dopamine_dj.js
+          node tests/test_arcade_coins.js
+          node tests/test_arcade_mode.js
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
