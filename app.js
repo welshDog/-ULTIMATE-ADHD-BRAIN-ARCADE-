@@ -256,6 +256,7 @@ class UltimateADHDBrainArcade {
     }
 
     init() {
+        this.applyArcadeMode();
         this.bindEvents();
         this.updateDisplay();
         this.updateEnergyRecommendation();
@@ -737,9 +738,26 @@ class UltimateADHDBrainArcade {
         this.clearGameTimer();
         this.endSpecificGame();
         this.calculateResults();
+        this.reportToArcade();
         this.updatePlayerProgress();
         this.showGameResults();
         this.playSound('complete');
+    }
+
+    // HYPERFOCUS ARCADE: only active when the arcade injects window.HFZArcade.
+    applyArcadeMode() {
+        if (!window.HFZArcade || !window.ArcadeMode) return;
+        const { emptyCategories } = window.ArcadeMode.filterForArcade(this.gameDatabase);
+        emptyCategories.forEach(cat => {
+            document.querySelectorAll(`.game-machine[data-category="${cat}"]`).forEach(el => el.classList.add('hidden'));
+        });
+    }
+
+    reportToArcade() {
+        if (!window.HFZArcade || !window.ArcadeCoins) return;
+        try {
+            window.HFZArcade.earn('brain', window.ArcadeCoins.coinsForScore(this.currentSession.score), this.currentSession.game?.name || 'game');
+        } catch (e) { /* never break the game */ }
     }
 
     startGameTimer() {
