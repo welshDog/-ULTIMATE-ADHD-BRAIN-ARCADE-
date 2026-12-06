@@ -67,7 +67,7 @@ The **Ultimate ADHD Brain Arcade** is a cognitive training platform specifically
 
 *   **[Architecture Overview](docs/ARCHITECTURE.md):** System design and data flow.
 *   **[Agent Systems](docs/AGENTS.md):** Deep dive into the AI logic.
-*   **[Analysis Report](ANALYSIS_REPORT.md):** Technical analysis of the difficulty logic.
+*   **[Analysis Report](docs/ANALYSIS_REPORT.md):** Technical analysis of the difficulty logic.
 
 ## 🤝 Contributing
 
